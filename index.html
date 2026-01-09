@@ -1,0 +1,1285 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ALMANAI | Imprenta & Estampados</title>
+  <meta name="description" content="Imprenta y estampados personalizados. Tarjetas, stickers, etiquetas y merch. Envíos a todo el país." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #0b0b14;
+      --card: rgba(255,255,255,.06);
+      --card2: rgba(255,255,255,.10);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.72);
+
+      /* Colorida */
+      --pink: #E6007E;
+      --blue: #1E90FF;
+      --yellow: #FFC700;
+      --lime: #7CFF6B;
+      --purple: #7B61FF;
+
+      --radius: 18px;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --max: 1120px;
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(900px 500px at 15% 15%, rgba(230,0,126,.25), transparent 60%),
+        radial-gradient(900px 500px at 85% 25%, rgba(30,144,255,.22), transparent 60%),
+        radial-gradient(900px 500px at 65% 90%, rgba(255,199,0,.18), transparent 60%),
+        linear-gradient(180deg, #07070f 0%, #0b0b14 100%);
+      overflow-x:hidden;
+    }
+
+    a{ color:inherit; text-decoration:none; }
+    button{ font-family:inherit; }
+
+    .container{
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* Header */
+    header{
+      position: sticky;
+      top:0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(11,11,20,.65);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+      padding: 14px 0;
+    }
+
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      min-width: 160px;
+    }
+    .logo{
+      width:38px; height:38px;
+      border-radius: 12px;
+      background: conic-gradient(from 210deg, var(--pink), var(--yellow), var(--blue), var(--purple), var(--pink));
+      box-shadow: 0 10px 22px rgba(0,0,0,.35);
+    }
+    .brand h1{
+      font-family:Poppins, sans-serif;
+      font-size: 18px;
+      line-height: 1.1;
+      margin:0;
+      letter-spacing:.6px;
+    }
+    .brand small{
+      display:block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top:2px;
+    }
+
+    .menu{
+      display:flex; gap:14px; align-items:center;
+    }
+    .menu a{
+      font-size: 14px;
+      color: var(--muted);
+      padding: 10px 10px;
+      border-radius: 12px;
+      transition:.2s ease;
+    }
+    .menu a:hover{ color: var(--text); background: rgba(255,255,255,.06); }
+
+    .nav-actions{
+      display:flex; gap:10px; align-items:center;
+    }
+
+    .btn{
+      border:0;
+      border-radius: 14px;
+      padding: 10px 14px;
+      cursor:pointer;
+      transition:.2s ease;
+      display:inline-flex;
+      gap:10px;
+      align-items:center;
+      justify-content:center;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .btn-primary{
+      background: linear-gradient(135deg, var(--pink), var(--purple));
+      color:white;
+      box-shadow: 0 14px 35px rgba(230,0,126,.18);
+    }
+    .btn-primary:hover{ transform: translateY(-1px); filter:saturate(1.05); }
+
+    .btn-ghost{
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,.10);
+    }
+    .btn-ghost:hover{ background: rgba(255,255,255,.10); }
+
+    .badge{
+      min-width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: var(--yellow);
+      color: #1a1a1a;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 0 6px;
+    }
+
+    /* Mobile menu */
+    .hamb{
+      display:none;
+    }
+    .mobile-panel{
+      display:none;
+      padding: 0 0 14px 0;
+    }
+    .mobile-panel a{
+      display:block;
+      padding: 12px 10px;
+      border-radius: 12px;
+      color: var(--muted);
+    }
+    .mobile-panel a:hover{ background: rgba(255,255,255,.06); color: var(--text); }
+
+    /* Hero */
+    .hero{
+      padding: 34px 0 14px;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 18px;
+      align-items:stretch;
+    }
+    .hero-card{
+      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04));
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+    .hero-card:before{
+      content:"";
+      position:absolute; inset:-2px;
+      background:
+        radial-gradient(420px 220px at 18% 20%, rgba(230,0,126,.35), transparent 60%),
+        radial-gradient(420px 220px at 80% 20%, rgba(30,144,255,.28), transparent 60%),
+        radial-gradient(520px 320px at 50% 120%, rgba(255,199,0,.20), transparent 60%);
+      opacity:.9;
+      pointer-events:none;
+    }
+    .hero-card > *{ position:relative; z-index:1; }
+
+    .kicker{
+      display:inline-flex;
+      gap:10px;
+      align-items:center;
+      font-size: 13px;
+      color: var(--muted);
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius: 999px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+    }
+    .dot{
+      width:10px; height:10px;
+      border-radius: 999px;
+      background: conic-gradient(from 240deg, var(--pink), var(--yellow), var(--blue), var(--pink));
+    }
+
+    .hero h2{
+      font-family:Poppins, sans-serif;
+      margin: 0 0 10px;
+      font-size: 40px;
+      line-height: 1.05;
+      letter-spacing: .2px;
+    }
+    .hero p{
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.55;
+      max-width: 55ch;
+    }
+
+    .hero-cta{
+      display:flex;
+      gap:10px;
+      flex-wrap: wrap;
+      align-items:center;
+    }
+
+    .stats{
+      margin-top: 18px;
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .stat{
+      background: rgba(0,0,0,.18);
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius: 16px;
+      padding: 12px;
+    }
+    .stat b{
+      display:block;
+      font-family:Poppins, sans-serif;
+      font-size: 16px;
+      margin-bottom: 2px;
+    }
+    .stat span{
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .hero-side{
+      display:grid;
+      gap: 12px;
+    }
+    .side-card{
+      border-radius: var(--radius);
+      padding: 16px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.06);
+      box-shadow: var(--shadow);
+      position:relative;
+      overflow:hidden;
+    }
+    .side-card:before{
+      content:"";
+      position:absolute; inset:-2px;
+      background: radial-gradient(360px 220px at 30% 10%, rgba(124,255,107,.18), transparent 60%),
+                  radial-gradient(360px 220px at 80% 70%, rgba(123,97,255,.18), transparent 60%);
+      opacity:.8;
+      pointer-events:none;
+    }
+    .side-card > *{ position:relative; z-index:1; }
+    .side-card h3{
+      font-family:Poppins, sans-serif;
+      margin: 0 0 6px;
+      font-size: 16px;
+    }
+    .side-card p{
+      margin:0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .pill{
+      display:inline-flex;
+      margin-top: 10px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.20);
+      font-size: 12px;
+      color: var(--text);
+      gap:8px;
+      align-items:center;
+    }
+    .pill i{
+      width:10px; height:10px; border-radius: 999px;
+      background: var(--yellow);
+      display:inline-block;
+    }
+
+    /* Sections */
+    section{
+      padding: 14px 0;
+    }
+    .section-title{
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap:10px;
+      margin: 10px 0 12px;
+    }
+    .section-title h3{
+      margin:0;
+      font-family:Poppins, sans-serif;
+      font-size: 20px;
+    }
+    .section-title p{
+      margin:0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* Category banners */
+    .cats{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .cat{
+      border-radius: var(--radius);
+      overflow:hidden;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.06);
+      box-shadow: var(--shadow);
+      padding: 16px;
+      position:relative;
+      min-height: 130px;
+    }
+    .cat:before{
+      content:"";
+      position:absolute; inset:-2px;
+      opacity: .9;
+      pointer-events:none;
+    }
+    .cat.c1:before{
+      background: radial-gradient(520px 220px at 20% 30%, rgba(30,144,255,.28), transparent 60%),
+                  radial-gradient(520px 220px at 90% 70%, rgba(255,199,0,.22), transparent 60%);
+    }
+    .cat.c2:before{
+      background: radial-gradient(520px 220px at 20% 30%, rgba(230,0,126,.30), transparent 60%),
+                  radial-gradient(520px 220px at 90% 70%, rgba(123,97,255,.20), transparent 60%);
+    }
+    .cat.c3:before{
+      background: radial-gradient(520px 220px at 20% 30%, rgba(124,255,107,.18), transparent 60%),
+                  radial-gradient(520px 220px at 90% 70%, rgba(255,199,0,.22), transparent 60%);
+    }
+    .cat > *{ position:relative; z-index:1; }
+    .cat h4{
+      font-family:Poppins, sans-serif;
+      margin:0 0 6px;
+      font-size: 18px;
+    }
+    .cat p{
+      margin:0 0 12px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+      max-width: 42ch;
+    }
+    .cat .btn{
+      padding: 9px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+    }
+
+    /* Products grid */
+    .toolbar{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom: 10px;
+    }
+    .filters{
+      display:flex; gap:8px; flex-wrap:wrap;
+    }
+    .chip{
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.06);
+      color: var(--muted);
+      padding: 8px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      cursor:pointer;
+      transition:.2s ease;
+      user-select:none;
+    }
+    .chip:hover{ background: rgba(255,255,255,.10); color: var(--text); }
+    .chip.active{
+      background: linear-gradient(135deg, rgba(230,0,126,.35), rgba(123,97,255,.25));
+      color: var(--text);
+      border-color: rgba(255,255,255,.22);
+    }
+
+    .search{
+      flex: 1;
+      min-width: 210px;
+      max-width: 340px;
+      position:relative;
+    }
+    .search input{
+      width:100%;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.18);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 14px;
+      outline:none;
+      font-size: 13px;
+    }
+    .search input::placeholder{ color: rgba(255,255,255,.45); }
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .card{
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.10);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      display:flex;
+      flex-direction:column;
+      min-height: 100%;
+    }
+
+    .thumb{
+      height: 160px;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.08), rgba(255,255,255,0)),
+        radial-gradient(520px 220px at 20% 30%, rgba(230,0,126,.25), transparent 60%),
+        radial-gradient(520px 220px at 90% 70%, rgba(30,144,255,.22), transparent 60%);
+      position:relative;
+    }
+    .thumb img{
+      width:100%; height:100%; object-fit:cover;
+      display:block;
+      opacity:.95;
+    }
+    .tag{
+      position:absolute;
+      left: 10px;
+      top: 10px;
+      background: rgba(0,0,0,.35);
+      border: 1px solid rgba(255,255,255,.14);
+      color: var(--text);
+      padding: 6px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      backdrop-filter: blur(10px);
+    }
+    .tag span{
+      width:8px; height:8px; border-radius:999px;
+      background: var(--yellow);
+      display:inline-block;
+    }
+
+    .content{
+      padding: 12px 12px 14px;
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+      flex:1;
+    }
+    .content h5{
+      margin:0;
+      font-family:Poppins, sans-serif;
+      font-size: 14px;
+      line-height:1.25;
+    }
+    .content p{
+      margin:0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height:1.4;
+      min-height: 32px;
+    }
+    .price-row{
+      margin-top:auto;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+    }
+    .price{
+      display:flex;
+      flex-direction:column;
+      gap:2px;
+    }
+    .price b{
+      font-size: 14px;
+      letter-spacing:.2px;
+    }
+    .price small{
+      color: rgba(255,255,255,.70);
+      font-size: 11px;
+    }
+    .add{
+      border: 0;
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-weight: 800;
+      cursor:pointer;
+      background: linear-gradient(135deg, rgba(30,144,255,.95), rgba(123,97,255,.85));
+      color:white;
+      transition:.2s ease;
+      white-space:nowrap;
+    }
+    .add:hover{ transform: translateY(-1px); filter:saturate(1.05); }
+
+    /* Cart drawer */
+    .overlay{
+      position:fixed; inset:0;
+      background: rgba(0,0,0,.55);
+      backdrop-filter: blur(6px);
+      display:none;
+      z-index: 80;
+    }
+    .overlay.show{ display:block; }
+    .drawer{
+      position:fixed;
+      top:0; right:0;
+      width: min(420px, 92vw);
+      height: 100%;
+      background: rgba(11,11,20,.92);
+      border-left: 1px solid rgba(255,255,255,.12);
+      box-shadow: -20px 0 50px rgba(0,0,0,.45);
+      transform: translateX(110%);
+      transition: .25s ease;
+      z-index: 90;
+      display:flex;
+      flex-direction:column;
+    }
+    .drawer.open{ transform: translateX(0); }
+    .drawer header{
+      position:static;
+      background: transparent;
+      border:0;
+      backdrop-filter:none;
+    }
+    .drawer-top{
+      padding: 16px;
+      border-bottom: 1px solid rgba(255,255,255,.10);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+    }
+    .drawer-top h4{
+      margin:0;
+      font-family:Poppins, sans-serif;
+      font-size: 16px;
+    }
+    .drawer-body{
+      padding: 12px 16px;
+      overflow:auto;
+      flex:1;
+      display:flex;
+      flex-direction:column;
+      gap: 10px;
+    }
+    .cart-item{
+      display:grid;
+      grid-template-columns: 54px 1fr auto;
+      gap:10px;
+      padding: 10px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.06);
+    }
+    .cart-item .img{
+      width:54px; height:54px;
+      border-radius: 14px;
+      overflow:hidden;
+      background: rgba(255,255,255,.06);
+    }
+    .cart-item img{
+      width:100%; height:100%; object-fit:cover;
+      display:block;
+    }
+    .cart-item h6{
+      margin:0;
+      font-family:Poppins, sans-serif;
+      font-size: 13px;
+      line-height: 1.2;
+    }
+    .cart-item small{
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .qty{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      justify-content:flex-end;
+      flex-wrap:wrap;
+    }
+    .qty button{
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.18);
+      color: var(--text);
+      width: 34px; height: 34px;
+      border-radius: 12px;
+      cursor:pointer;
+      font-weight: 900;
+    }
+    .qty span{
+      min-width: 18px;
+      text-align:center;
+      font-weight: 800;
+    }
+    .drawer-bottom{
+      padding: 14px 16px 16px;
+      border-top: 1px solid rgba(255,255,255,.10);
+      display:grid;
+      gap: 10px;
+    }
+    .totals{
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .totals b{ color: var(--text); }
+
+    /* Footer */
+    footer{
+      padding: 18px 0 60px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .footer-grid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr .8fr;
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .foot{
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius: var(--radius);
+      padding: 14px;
+    }
+    .foot h6{
+      margin:0 0 8px;
+      font-family:Poppins, sans-serif;
+      font-size: 14px;
+      color: var(--text);
+    }
+    .foot a{ color: var(--muted); }
+    .foot a:hover{ color: var(--text); }
+
+    /* WhatsApp floating button */
+    .wa{
+      position:fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 99;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding: 12px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #25D366, #1faa57);
+      color: #08120c;
+      box-shadow: 0 18px 40px rgba(0,0,0,.40);
+      font-weight: 900;
+    }
+    .wa svg{ width:18px; height:18px; }
+    .wa small{
+      font-weight: 700;
+      opacity:.9;
+    }
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .hero-grid{ grid-template-columns: 1fr; }
+      .grid{ grid-template-columns: repeat(3, 1fr); }
+      .cats{ grid-template-columns: 1fr; }
+    }
+    @media (max-width: 740px){
+      .menu{ display:none; }
+      .hamb{ display:inline-flex; }
+      .mobile-panel{ display:none; }
+      .mobile-panel.show{ display:block; }
+      .grid{ grid-template-columns: repeat(2, 1fr); }
+      .hero h2{ font-size: 34px; }
+      .footer-grid{ grid-template-columns: 1fr; }
+    }
+    @media (max-width: 430px){
+      .grid{ grid-template-columns: 1fr; }
+      .hero h2{ font-size: 30px; }
+      .stats{ grid-template-columns: 1fr; }
+      .wa{ right: 12px; bottom: 12px; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container">
+      <div class="nav">
+        <a class="brand" href="#inicio" aria-label="ALMANAI">
+          <div class="logo" aria-hidden="true"></div>
+          <div>
+            <h1>ALMANAI</h1>
+            <small>imprenta &amp; estampados</small>
+          </div>
+        </a>
+
+        <nav class="menu" aria-label="Menú">
+          <a href="#productos">Productos</a>
+          <a href="#personalizados">Personalizados</a>
+          <a href="#mayorista">Mayorista</a>
+          <a href="#contacto">Contacto</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button class="btn btn-ghost hamb" id="btnMenu" aria-expanded="false" aria-controls="mobilePanel">☰</button>
+          <button class="btn btn-ghost" id="btnCart" aria-label="Abrir carrito">
+            Carrito <span class="badge" id="cartCount">0</span>
+          </button>
+          <a class="btn btn-primary" href="#productos">Comprar</a>
+        </div>
+      </div>
+
+      <div class="mobile-panel" id="mobilePanel">
+        <a href="#productos">Productos</a>
+        <a href="#personalizados">Personalizados</a>
+        <a href="#mayorista">Mayorista</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <div class="container hero">
+      <div class="hero-grid">
+        <div class="hero-card">
+          <div class="kicker"><span class="dot"></span> Diseños + impresión + estampado, todo en un solo lugar</div>
+          <h2>Imprenta &amp; Estampados<br/>con actitud colorida.</h2>
+          <p>
+            Tarjetas, stickers, etiquetas, folletos y merch estampado (remeras, buzos, tote bags).
+            Hacemos <b>personalizados</b> para marcas, eventos y regalos.
+          </p>
+
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#productos">Ver productos</a>
+            <a class="btn btn-ghost" href="#personalizados">Quiero personalizado</a>
+          </div>
+
+          <div class="stats">
+            <div class="stat">
+              <b>Envíos</b>
+              <span>a todo el país</span>
+            </div>
+            <div class="stat">
+              <b>Pagos</b>
+              <span>MP / transferencia</span>
+            </div>
+            <div class="stat">
+              <b>Producción</b>
+              <span>rápida y prolija</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-side">
+          <div class="side-card" id="personalizados">
+            <h3>Personalizados</h3>
+            <p>¿Tenés una idea? La convertimos en producto: impresión + terminación + estampado.</p>
+            <div class="pill"><i></i> Pedí presupuesto por WhatsApp</div>
+          </div>
+
+          <div class="side-card" id="mayorista">
+            <h3>Mayorista</h3>
+            <p>Precios especiales por cantidad para emprendedores, marcas y eventos.</p>
+            <div class="pill"><i style="background: var(--pink)"></i> Consultá mínimos y tiempos</div>
+          </div>
+
+          <div class="side-card">
+            <h3>Calidad visual</h3>
+            <p>Colores vibrantes, buena definición y materiales que duran.</p>
+            <div class="pill"><i style="background: var(--blue)"></i> Ideal para branding</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section>
+      <div class="container">
+        <div class="section-title">
+          <div>
+            <h3>Categorías</h3>
+            <p>Entrá directo a lo que buscás</p>
+          </div>
+        </div>
+
+        <div class="cats">
+          <div class="cat c1">
+            <h4>Imprenta</h4>
+            <p>Tarjetas personales, stickers, etiquetas, flyers, afiches y papelería comercial.</p>
+            <a class="btn btn-ghost" href="#productos" data-filter="Imprenta">Ver imprenta</a>
+          </div>
+          <div class="cat c2">
+            <h4>Estampados</h4>
+            <p>Remeras, buzos, tote bags, gorras y merch para marcas y eventos.</p>
+            <a class="btn btn-ghost" href="#productos" data-filter="Estampados">Ver estampados</a>
+          </div>
+          <div class="cat c3">
+            <h4>Regalos &amp; Eventos</h4>
+            <p>Personalizados con nombre, logo, frase o diseño (cumples, empresas, fechas).</p>
+            <a class="btn btn-ghost" href="#productos" data-filter="Personalizados">Ver personalizados</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="productos">
+      <div class="container">
+        <div class="section-title">
+          <div>
+            <h3>Productos</h3>
+            <p>Elegí, agregá al carrito y consultá para cerrar el pedido</p>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="filters" id="filters"></div>
+          <div class="search">
+            <input id="searchInput" type="search" placeholder="Buscar: remera, sticker, tarjeta..." />
+          </div>
+        </div>
+
+        <div class="grid" id="productGrid"></div>
+      </div>
+    </section>
+
+    <section id="contacto">
+      <div class="container">
+        <div class="section-title">
+          <div>
+            <h3>Contacto</h3>
+            <p>Respondemos rápido para cotizaciones y personalizados</p>
+          </div>
+        </div>
+
+        <div class="footer-grid">
+          <div class="foot">
+            <h6>ALMANAI</h6>
+            <div>Imprenta &amp; estampados personalizados.</div>
+            <div style="margin-top:10px;">
+              <b>Email:</b> <a href="mailto:hola@almanai.com">hola@almanai.com</a><br/>
+              <b>Instagram:</b> <a href="#" onclick="alert('Poné acá tu link de IG'); return false;">@almanai</a>
+            </div>
+          </div>
+
+          <div class="foot">
+            <h6>Pagos &amp; Envíos</h6>
+            <div>• Mercado Pago / Transferencia</div>
+            <div>• Envíos a todo el país</div>
+            <div>• Retiro (si aplica)</div>
+          </div>
+
+          <div class="foot">
+            <h6>Info</h6>
+            <a href="#" onclick="alert('Acá podés poner tus políticas'); return false;">Políticas de cambios</a><br/>
+            <a href="#" onclick="alert('Acá podés poner tus políticas'); return false;">Envíos</a><br/>
+            <a href="#" onclick="alert('Acá podés poner tus políticas'); return false;">Privacidad</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> ALMANAI — Hecho para vender con estilo.
+    </div>
+  </footer>
+
+  <!-- WhatsApp floating -->
+  <a class="wa" id="waBtn" href="#" target="_blank" rel="noopener">
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M19.11 17.24c-.29-.15-1.71-.84-1.97-.94-.26-.1-.46-.15-.65.15-.19.29-.75.94-.92 1.13-.17.19-.34.22-.63.07-.29-.15-1.21-.45-2.31-1.42-.86-.76-1.44-1.7-1.61-1.99-.17-.29-.02-.45.13-.6.13-.13.29-.34.44-.51.15-.17.19-.29.29-.48.1-.19.05-.36-.02-.51-.07-.15-.65-1.56-.89-2.14-.23-.55-.47-.48-.65-.49h-.56c-.19 0-.51.07-.78.36-.26.29-1.02 1-1.02 2.43s1.05 2.82 1.2 3.02c.15.19 2.06 3.14 4.99 4.41.7.3 1.24.48 1.67.62.7.22 1.34.19 1.85.11.56-.08 1.71-.7 1.95-1.37.24-.68.24-1.26.17-1.37-.07-.11-.26-.19-.56-.34z"/>
+      <path d="M26.66 5.34A12.68 12.68 0 0 0 16.02 0C9 0 3.3 5.7 3.3 12.72c0 2.24.58 4.43 1.69 6.37L3.2 32l13.16-1.73a12.67 12.67 0 0 0 6.06 1.54h.01c7.02 0 12.72-5.7 12.72-12.72 0-3.4-1.32-6.6-3.49-9.75zM16.37 29.36h-.01a10.6 10.6 0 0 1-5.4-1.48l-.39-.23-7.81 1.03 1.05-7.61-.25-.39a10.6 10.6 0 1 1 12.81 8.68z"/>
+    </svg>
+    <small>WhatsApp</small>
+  </a>
+
+  <!-- Cart -->
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" id="drawer" aria-label="Carrito">
+    <div class="drawer-top">
+      <h4>Tu carrito</h4>
+      <button class="btn btn-ghost" id="btnClose">Cerrar</button>
+    </div>
+
+    <div class="drawer-body" id="cartBody"></div>
+
+    <div class="drawer-bottom">
+      <div class="totals">
+        <span>Total estimado</span>
+        <b id="cartTotal">$ 0</b>
+      </div>
+      <button class="btn btn-primary" id="btnCheckout">Finalizar por WhatsApp</button>
+      <small style="color: var(--muted); line-height:1.4;">
+        * Esto arma un mensaje automático por WhatsApp con tu pedido. Podés ajustar precios/stock después.
+      </small>
+    </div>
+  </aside>
+
+  <script>
+    // === CONFIGURACIÓN RÁPIDA ===
+    const BRAND = "ALMANAI";
+
+    // Cambiá por tu número en formato internacional, sin +, sin espacios.
+    // Argentina ejemplo: 549 + código área + número (ej: 5491131234567)
+    const WHATSAPP_NUMBER = "5492302587815";
+
+    // Productos: editá nombre, categoría, precio, precioTransferencia y la imagen (URL).
+    // Si no tenés fotos todavía, dejá image vacío y usa los placeholders.
+    const PRODUCTS = [
+      {
+        id: "tarjetas-01",
+        name: "Tarjetas personales (100u)",
+        category: "Imprenta",
+        desc: "Papel premium • frente/full color • opción laminado",
+        price: 12000,
+        transferPrice: 10500,
+        badge: "Nuevo",
+        image: ""
+      },
+      {
+        id: "stickers-01",
+        name: "Stickers troquelados (50u)",
+        category: "Imprenta",
+        desc: "Vinilo • resistentes • ideal packaging y marcas",
+        price: 14500,
+        transferPrice: 12900,
+        badge: "Top",
+        image: ""
+      },
+      {
+        id: "etiquetas-01",
+        name: "Etiquetas para productos (100u)",
+        category: "Imprenta",
+        desc: "Personalizadas • perforación opcional • full color",
+        price: 9800,
+        transferPrice: 8900,
+        badge: "Oferta",
+        image: ""
+      },
+      {
+        id: "flyers-01",
+        name: "Flyers / folletos (100u)",
+        category: "Imprenta",
+        desc: "A6/A5 • full color • papel ilustración",
+        price: 15500,
+        transferPrice: 13900,
+        badge: "Imprenta",
+        image: ""
+      },
+      {
+        id: "remera-01",
+        name: "Remera estampada (1u)",
+        category: "Estampados",
+        desc: "Estampa DTG/DTF según diseño • varios talles",
+        price: 22000,
+        transferPrice: 20500,
+        badge: "Estampado",
+        image: ""
+      },
+      {
+        id: "buzo-01",
+        name: "Buzo estampado (1u)",
+        category: "Estampados",
+        desc: "Calidad premium • estampa durable • talles",
+        price: 38000,
+        transferPrice: 35500,
+        badge: "Top",
+        image: ""
+      },
+      {
+        id: "tote-01",
+        name: "Tote bag estampada",
+        category: "Estampados",
+        desc: "Algodón • ideal regalos y merch • personalizado",
+        price: 16000,
+        transferPrice: 14900,
+        badge: "Regalo",
+        image: ""
+      },
+      {
+        id: "evento-01",
+        name: "Kit evento personalizado",
+        category: "Personalizados",
+        desc: "Stickers + etiquetas + souvenir/merch (a medida)",
+        price: 0,
+        transferPrice: 0,
+        badge: "Cotizar",
+        image: ""
+      }
+    ];
+
+    // Placeholder images (si no hay fotos)
+    const PLACEHOLDER = (seed) => `https://images.unsplash.com/photo-1526481280695-3c687fd5432c?auto=format&fit=crop&w=900&q=60&sig=${encodeURIComponent(seed)}`;
+
+    // === Estado ===
+    let filter = "Todos";
+    let query = "";
+    const cart = new Map(); // id -> qty
+
+    // === Helpers ===
+    const $ = (id) => document.getElementById(id);
+    const money = (n) => n.toLocaleString("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 });
+
+    function getProduct(id){
+      return PRODUCTS.find(p => p.id === id);
+    }
+
+    // === Render filtros ===
+    function renderFilters(){
+      const categories = ["Todos", ...Array.from(new Set(PRODUCTS.map(p => p.category)))];
+      const wrap = $("filters");
+      wrap.innerHTML = "";
+
+      categories.forEach(cat => {
+        const el = document.createElement("div");
+        el.className = "chip" + (cat === filter ? " active" : "");
+        el.textContent = cat;
+        el.addEventListener("click", () => {
+          filter = cat;
+          renderFilters();
+          renderProducts();
+        });
+        wrap.appendChild(el);
+      });
+    }
+
+    // === Render productos ===
+    function renderProducts(){
+      const grid = $("productGrid");
+      const q = query.trim().toLowerCase();
+
+      const filtered = PRODUCTS.filter(p => {
+        const matchesFilter = (filter === "Todos") || (p.category === filter);
+        const matchesQuery = !q || (p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) || p.category.toLowerCase().includes(q));
+        return matchesFilter && matchesQuery;
+      });
+
+      grid.innerHTML = "";
+
+      filtered.forEach(p => {
+        const card = document.createElement("article");
+        card.className = "card";
+
+        const imgUrl = p.image?.trim() ? p.image.trim() : PLACEHOLDER(p.id);
+
+        card.innerHTML = `
+          <div class="thumb">
+            <img alt="${p.name}" src="${imgUrl}">
+            <div class="tag"><span></span>${p.badge || p.category}</div>
+          </div>
+          <div class="content">
+            <h5>${p.name}</h5>
+            <p>${p.desc}</p>
+            <div class="price-row">
+              <div class="price">
+                ${
+                  p.price > 0
+                    ? `<b>${money(p.price)}</b><small>Transferencia: <b>${money(p.transferPrice)}</b></small>`
+                    : `<b>Precio a cotizar</b><small>Te respondemos por WhatsApp</small>`
+                }
+              </div>
+              <button class="add" data-id="${p.id}">${p.price > 0 ? "Agregar" : "Consultar"}</button>
+            </div>
+          </div>
+        `;
+
+        grid.appendChild(card);
+      });
+
+      grid.querySelectorAll(".add").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          const id = e.currentTarget.getAttribute("data-id");
+          const prod = getProduct(id);
+          if (!prod) return;
+
+          if (prod.price === 0){
+            openWhatsApp(`Hola! Quiero cotizar: *${prod.name}*.\n\n¿Me pedís los datos que necesitás?`);
+            return;
+          }
+
+          addToCart(id, 1);
+          openCart();
+        });
+      });
+    }
+
+    // === Carrito ===
+    function addToCart(id, qty){
+      const prev = cart.get(id) || 0;
+      cart.set(id, prev + qty);
+      if (cart.get(id) <= 0) cart.delete(id);
+      renderCart();
+    }
+
+    function cartCount(){
+      let total = 0;
+      cart.forEach(q => total += q);
+      return total;
+    }
+
+    function cartTotal(){
+      let total = 0;
+      cart.forEach((qty, id) => {
+        const p = getProduct(id);
+        if (!p) return;
+        total += (p.transferPrice || p.price) * qty;
+      });
+      return total;
+    }
+
+    function renderCart(){
+      $("cartCount").textContent = String(cartCount());
+      $("cartTotal").textContent = money(cartTotal());
+
+      const body = $("cartBody");
+      body.innerHTML = "";
+
+      if (cart.size === 0){
+        body.innerHTML = `<div style="color: rgba(255,255,255,.75); padding: 8px 2px;">Tu carrito está vacío. Agregá productos desde la grilla 👇</div>`;
+        return;
+      }
+
+      cart.forEach((qty, id) => {
+        const p = getProduct(id);
+        if (!p) return;
+
+        const imgUrl = p.image?.trim() ? p.image.trim() : PLACEHOLDER(p.id);
+
+        const item = document.createElement("div");
+        item.className = "cart-item";
+        item.innerHTML = `
+          <div class="img"><img alt="${p.name}" src="${imgUrl}"></div>
+          <div>
+            <h6>${p.name}</h6>
+            <small>${money(p.transferPrice || p.price)} c/u • ${p.category}</small>
+          </div>
+          <div class="qty">
+            <button aria-label="Restar" data-action="minus" data-id="${id}">−</button>
+            <span>${qty}</span>
+            <button aria-label="Sumar" data-action="plus" data-id="${id}">+</button>
+          </div>
+        `;
+        body.appendChild(item);
+      });
+
+      body.querySelectorAll("button[data-action]").forEach(b => {
+        b.addEventListener("click", (e) => {
+          const id = e.currentTarget.getAttribute("data-id");
+          const action = e.currentTarget.getAttribute("data-action");
+          if (action === "plus") addToCart(id, 1);
+          if (action === "minus") addToCart(id, -1);
+        });
+      });
+    }
+
+    // === Drawer open/close ===
+    function openCart(){
+      $("overlay").classList.add("show");
+      $("drawer").classList.add("open");
+    }
+    function closeCart(){
+      $("overlay").classList.remove("show");
+      $("drawer").classList.remove("open");
+    }
+
+    // === WhatsApp ===
+    function openWhatsApp(message){
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank", "noopener");
+    }
+
+    function checkoutMessage(){
+      let msg = `Hola! Soy cliente de ${BRAND}. Quiero hacer este pedido:%0A%0A`;
+      cart.forEach((qty, id) => {
+        const p = getProduct(id);
+        if (!p) return;
+        msg += `• ${qty} x ${p.name} (%0A  ${money(p.transferPrice || p.price)} c/u)%0A`;
+      });
+      msg += `%0A*Total estimado:* ${money(cartTotal())}%0A%0A`;
+      msg += `Datos para envío/retira: (tu nombre, ciudad, etc.)`;
+      return decodeURIComponent(msg);
+    }
+
+    // === Init ===
+    function init(){
+      $("year").textContent = new Date().getFullYear();
+
+      // Mobile menu toggle
+      $("btnMenu").addEventListener("click", () => {
+        const panel = $("mobilePanel");
+        const isOpen = panel.classList.toggle("show");
+        $("btnMenu").setAttribute("aria-expanded", String(isOpen));
+      });
+
+      // Cart buttons
+      $("btnCart").addEventListener("click", openCart);
+      $("btnClose").addEventListener("click", closeCart);
+      $("overlay").addEventListener("click", closeCart);
+
+      // Search
+      $("searchInput").addEventListener("input", (e) => {
+        query = e.target.value || "";
+        renderProducts();
+      });
+
+      // Category quick filter buttons
+      document.querySelectorAll("[data-filter]").forEach(a => {
+        a.addEventListener("click", (e) => {
+          const f = e.currentTarget.getAttribute("data-filter");
+          if (f){
+            filter = f;
+            renderFilters();
+            renderProducts();
+          }
+        });
+      });
+
+      // WhatsApp floating
+      $("waBtn").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hola! Quiero consultar por productos de ALMANAI.")}`;
+
+      // Checkout
+      $("btnCheckout").addEventListener("click", () => {
+        if (cart.size === 0){
+          alert("Tu carrito está vacío.");
+          return;
+        }
+        openWhatsApp(checkoutMessage());
+      });
+
+      renderFilters();
+      renderProducts();
+      renderCart();
+    }
+
+    init();
+  </script>
+</body>
+</html>
